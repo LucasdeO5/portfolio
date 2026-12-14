@@ -1,6 +1,6 @@
 // ===== Game pages: fill in one entry per game. =====
 // (Non-game projects like HT Groups work too: leave out play and controls.)
-// Each game's page is game.html?id=<id>  (e.g. game.html?id=imperfect-defect).
+// Each game's page is project?id=<id>  (e.g. project?id=imperfect-defect).
 // The order of this list sets the "Previous / Next" links at the bottom of each page.
 // Leave a field out (or empty) and its part of the page is hidden.
 

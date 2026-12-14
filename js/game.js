@@ -1,4 +1,4 @@
-// ===== Game page: builds the page from GAMES (games-data.js) for game.html?id=<id> =====
+// ===== Game page: builds the page from GAMES (games-data.js) for project?id=<id> =====
 (() => {
     const id = new URLSearchParams(location.search).get("id");
     const index = Math.max(0, GAMES.findIndex((g) => g.id === id));
@@ -190,7 +190,7 @@
     // ---- previous / next (wraps around the list) ----
     const link = (g, which) => {
         const a = $(`[data-${which}]`);
-        a.href = `game.html?id=${g.id}`;
+        a.href = `project?id=${g.id}`;
         a.style.backgroundImage = g.cover ? `url("${g.cover}")` : "";
         a.querySelector("h5").textContent = g.title;
     };
