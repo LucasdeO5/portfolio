@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>HT Groups: Group Sheet demo</title>
+    <!-- The HT Groups Group Sheet, cut down to one board with made-up dogs.
+         Shown inside game.html?id=ht-groups. It tells the page how tall it is (see the end of the file),
+         so the frame grows and shrinks with it instead of scrolling. -->
+    <style>
+        html, body { margin: 0; background: transparent; }
+        * { box-sizing: border-box; }
+
+        /* the board: the app's own Tailwind values */
+        .gs { font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"; color: #111827; line-height: 1.5;
+            border-radius: .5rem; overflow: hidden; background: #f3f4f6; }
+        .gs-head { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 10px 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .gs-head h3 { margin: 0 4px 0 0; font-size: 15px; font-weight: 700; }
+        .seg { display: flex; border-radius: 8px; overflow: hidden; }
+        .seg button { font: inherit; font-size: 12px; line-height: 16px; font-weight: 500; padding: 6px 12px; border: 0; cursor: pointer; background: #f3f4f6; color: #4b5563; transition: background-color .15s, color .15s; }
+        .seg button:hover { background: #e5e7eb; }
+        .seg button[aria-pressed="true"] { background: #a5b4fc; color: #1e1b4b; }
+        .gs-head .sp { flex: 1; }
+        .gs-reset { font: inherit; font-size: 12px; font-weight: 500; color: #374151; background: none; border: 0; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+        .gs-reset:hover { background: #f3f4f6; }
+        .gs-hint { font-size: 12px; color: #6b7280; }
+        button:focus-visible { outline: 2px solid #388697; outline-offset: 2px; }
+
+        .gs-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 16px; align-items: start; }
+        .col { display: flex; flex-direction: column; min-width: 0; }
+        .col-h { border-radius: 8px 8px 0 0; padding: 8px 12px; color: #fff; }
+        .col-h .r1 { display: flex; align-items: center; justify-content: space-between; }
+        .col-h .nm { font-weight: 700; font-size: 16px; line-height: 24px; }
+        .cap { font-size: 12px; line-height: 16px; font-weight: 500; padding: 2px 6px; border-radius: 9999px; background: rgba(255,255,255,.2); transition: background-color .15s; }
+        .cap.over { background: #fecaca; color: #991b1b; }
+        .lv { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+        .lv span { font-size: 10px; line-height: 15px; font-weight: 500; padding: 2px 6px; border-radius: 9999px; background: rgba(255,255,255,.15); color: rgba(255,255,255,.8); }
+        .lv .high { background: #ef4444; color: #fff; } .lv .neutral { background: #fff; color: #374151; } .lv .low { background: #3b82f6; color: #fff; }
+        .bar { margin-top: 10px; height: 4px; border-radius: 9999px; background: rgba(255,255,255,.3); }
+        .bar i { display: block; height: 4px; border-radius: 9999px; background: #fff; transition: width .3s; }
+        .bar i.over { background: #f87171; }
+        .rule { font-size: 10px; line-height: 15px; color: rgba(255,255,255,.8); margin-top: 4px; min-height: 15px; }
+        .drop { flex: 1; min-height: 10rem; border-radius: 0 0 8px 8px; padding: 8px; display: flex; flex-direction: column; gap: 8px; background: #f9fafb; transition: background-color .15s; }
+        .drop.over { background: #eef2ff; box-shadow: 0 0 0 2px #818cf8; }
+        .col.un .col-h { background: #1f2937; }
+        .col.un .drop.over { background: #f3f4f6; box-shadow: 0 0 0 2px #9ca3af; }
+        .empty { font-size: 12px; color: #9ca3af; text-align: center; margin-top: 16px; }
+
+        .dog { --ring: 0 0 #0000; border-radius: 6px; padding: 6px 8px; background: #fff; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y;
+            box-shadow: var(--ring), 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); min-width: 0; }
+        .dog:hover { --ring: 0 0 0 1px #d1d5db; }
+        .dog .r1 { display: flex; align-items: center; gap: 4px; min-width: 0; }
+        .dog .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 14px; line-height: 1.25; }
+        .dog .n i { font-style: normal; font-weight: 400; color: #9ca3af; }
+        .dog .w-red { color: #ef4444; margin-right: 2px; } .dog .w-inc { color: #dc2626; font-weight: 700; margin-right: 2px; } .dog .w-amb { color: #f59e0b; margin-right: 2px; }
+        .dog .pills { display: flex; align-items: center; gap: 4px; flex-shrink: 0; margin-left: auto; }
+        .pill { font-size: 9px; line-height: 1; padding: 2px 6px; border-radius: 9999px; font-weight: 600; white-space: nowrap; border: 1px solid transparent; flex-shrink: 0; }
+        .dog .s { font-size: 10px; line-height: 1.25; margin: 2px 0 0; color: #9ca3af; }
+        .p-in { background: #dcfce7; color: #166534; } .p-inc { background: #dbeafe; color: #1e40af; } .p-out { background: #ffedd5; color: #9a3412; } .p-day { background: #ede9fe; color: #6d28d9; }
+        .p-inc-badge { background: #dc2626; color: #fff; border-color: #b91c1c; font-weight: 700; }
+        .t-Sheriff { background: #dbeafe; color: #1e40af; border-color: #93c5fd; } .t-Disruptor { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+        .t-Bystander { background: #e5e7eb; color: #374151; border-color: #d1d5db; } .t-Buffer { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+        .e-Low { background: #eff6ff; } .e-Lowleaning { background: #f0f9ff; } .e-Neutral { background: #f3f4f6; } .e-Highleaning { background: #fff7ed; } .e-High { background: #fef2f2; }
+        .dog.conf { background: #fef2f2; } .dog.warn { background: #fffbeb; } .dog.inc { background: #fee2e2; border: 2px solid #ef4444; padding: 5px 7px; }
+        .dog.hl-source { --ring: 0 0 0 2px #e879f9; } .dog.hl-positive { --ring: 0 0 0 2px #a5b4fc; } .dog.hl-conflict { --ring: 0 0 0 2px #f87171; } .dog.hl-incident { --ring: 0 0 0 2px #dc2626; }
+        .dog.lift { opacity: .4; }
+        .ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); border-radius: 6px; }
+        @keyframes drop-flash { 0% { box-shadow: 0 0 0 0 rgba(129,140,248,.75); transform: scale(1.045); } 55% { box-shadow: 0 0 0 5px rgba(129,140,248,0); transform: scale(1); } 100% { box-shadow: 0 0 0 0 rgba(129,140,248,0); transform: scale(1); } }
+        .dog.flash { animation: drop-flash 2s ease-out; }
+        @media (prefers-reduced-motion: reduce) { .dog.flash { animation: none; } .bar i, .drop, .cap { transition: none; } }
+
+        .gs-notes { background: #fff; border-top: 1px solid #e5e7eb; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 6px; min-height: 46px; align-items: center; }
+        .note { font-size: 12px; line-height: 16px; padding: 4px 8px; border-radius: 8px; border: 1px solid; }
+        .note.conf { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+        .note.inc { background: #fee2e2; border-color: #ef4444; color: #991b1b; font-weight: 600; }
+        .note.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+        .note.pos { background: #e0e7ff; border-color: #c7d2fe; color: #3730a3; }
+        .note.ok { border-color: transparent; color: #6b7280; padding-left: 0; }
+
+        @media (max-width: 640px) {
+            .gs-board { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; gap: 10px; }
+            .gs-head { padding: 10px; }
+        }
+        @media (max-width: 420px) {       /* small phones: tighter cards so names have room */
+            .gs-board { padding: 8px; gap: 8px; }
+            .col-h { padding: 6px 8px; }
+            .col-h .nm { font-size: 14px; }
+            .drop { padding: 6px; gap: 6px; }
+            .dog { padding: 5px 6px; }
+            .dog .n { font-size: 13px; }
+            .gs-hint { flex-basis: 100%; order: 9; }
+        }
+    </style>
+</head>
+<body>
+    <div class="gs">
+        <div class="gs-head">
+            <h3>Group Sheet</h3>
+            <div class="seg" role="group" aria-label="Card view">
+                <button type="button" data-view="energy" aria-pressed="false">Energy</button>
+                <button type="button" data-view="flow" aria-pressed="true">Status</button>
+            </div>
+            <span class="sp"></span>
+            <span class="gs-hint">Every dog here is made up</span>
+            <button type="button" class="gs-reset" id="reset">Reset</button>
+        </div>
+        <div class="gs-board" id="board"></div>
+        <div class="gs-notes" id="notes" aria-live="polite"></div>
+    </div>
+
+<script>
+(() => {
+    const YARDS = [
+        { id: 'u', name: 'Unassigned' },
+        { id: 'A', name: 'A', color: '#0284c7', cap: 4, energy: 'high', sizes: ['large', 'medium'], rule: 'large/medium only' },
+        { id: 'B', name: 'B', color: '#0284c7', cap: 4, energy: 'low', sizes: ['small', 'medium'], rule: 'small/medium only' },
+        { id: 'C', name: 'C', color: '#0d9488', cap: 3, energy: 'neutral' },
+    ];
+    const D = (id, name, o, size, flow, band, x = {}) => ({ id, name, o, size, flow, band, tags: [], ...x });
+    const DOGS = [
+        D('quasar', 'Appa', 'S', 'medium', 'in_house', 'High leaning', { buffer: true }),
+        D('havarti', 'Momo', 'L', 'small', 'incoming', 'Low leaning'),
+        D('tater', 'Toph', 'O', 'large', 'in_house', 'Neutral', { tags: ['Sheriff'] }),
+        D('errol', 'Navi', 'B', 'small', 'daycare', 'Low'),
+        D('gatsby', 'Zuko', 'V', 'medium', 'incoming', 'High', { tags: ['Disruptor'] }),
+        D('parsnip', 'Chewie', 'Fe', 'large', 'in_house', 'High'),
+        D('doodad', 'Frodo', 'S', 'large', 'in_house', 'High leaning', { buffer: true }),
+        D('cirrus', 'Pichu', 'E', 'small', 'incoming', 'Low'),
+        D('nimbus', 'Eevee', 'U', 'small', 'in_house', 'Low leaning'),
+        D('pichu', 'Hornet', 'V', 'small', 'in_house', 'Neutral'),
+        D('varrick', 'Korra', 'M', 'medium', 'in_house', 'Neutral', { buffer: true }),
+        D('padfoot', 'Link', 'Gr', 'medium', 'leaving', 'Neutral'),
+    ];
+    const START = { quasar: 'u', havarti: 'u', tater: 'u', errol: 'u', gatsby: 'A', parsnip: 'A', doodad: 'A', cirrus: 'B', nimbus: 'B', pichu: 'B', varrick: 'C', padfoot: 'C' };
+    const POS = [['cirrus', 'nimbus'], ['tater', 'varrick'], ['havarti', 'pichu']];
+    const CONF = [['gatsby', 'quasar'], ['parsnip', 'tater']];
+    const INC = [['havarti', 'varrick']];
+    const FLOW = { in_house: ['In', 'p-in'], incoming: ['In↑', 'p-inc'], leaving: ['Out', 'p-out'], daycare: ['Daycare', 'p-day'] };
+    const ORDER = { flow: ['incoming', 'in_house', 'daycare', 'leaving'], energy: ['Low', 'Low leaning', 'Neutral', 'High leaning', 'High'] };
+    const by = Object.fromEntries(DOGS.map(d => [d.id, d]));
+    const lbl = d => `${d.name} ${d.o}.`;
+    const others = (list, id) => list.filter(p => p.includes(id)).map(p => p[0] === id ? p[1] : p[0]);
+
+    let where = { ...START }, view = 'flow', focus = null, flash = null;
+    const board = document.getElementById('board'), notesEl = document.getElementById('notes');
+
+    const inYard = y => DOGS.filter(d => where[d.id] === y).sort((a, b) =>
+        (ORDER[view].indexOf(view === 'flow' ? a.flow : a.band) - ORDER[view].indexOf(view === 'flow' ? b.flow : b.band)) || a.name.localeCompare(b.name));
+
+    function card(d, y) {
+        const yard = YARDS.find(v => v.id === y), mates = y === 'u' ? [] : inYard(y).map(m => m.id);
+        const conf = others(CONF, d.id).filter(o => mates.includes(o));
+        const inc = others(INC, d.id).filter(o => mates.includes(o));
+        const warn = yard.sizes && !yard.sizes.includes(d.size);
+        const energy = view === 'energy';
+        const tags = energy ? [...d.tags, ...(d.buffer ? ['Buffer'] : [])] : [];
+        let cls = 'dog';
+        if (inc.length) cls += ' inc'; else if (conf.length) cls += ' conf'; else if (warn) cls += ' warn'; else if (energy) cls += ' e-' + d.band.replace(' ', '');
+        if (focus) {
+            if (focus === d.id) cls += ' hl-source';
+            else if (others(INC, focus).includes(d.id)) cls += ' hl-incident';
+            else if (others(CONF, focus).includes(d.id)) cls += ' hl-conflict';
+            else if (others(POS, focus).includes(d.id)) cls += ' hl-positive';
+        }
+        if (flash === d.id) cls += ' flash';
+        const mark = inc.length ? '<span class="w-inc">⚠</span>' : conf.length ? '<span class="w-red">⚠</span>' : warn ? '<span class="w-amb">⚠</span>' : '';
+        const title = [...inc.map(o => `INCIDENT with ${lbl(by[o])}`), ...conf.map(o => `Conflict with ${lbl(by[o])}`), ...(warn ? [`${d.size} not allowed here`] : [])].join('\n');
+        const [fl, fc] = FLOW[d.flow];
+        return `<div class="${cls}" data-dog="${d.id}"${title ? ` title="${title}"` : ''}>
+            <div class="r1"><span class="n">${mark}${d.name}<i> ${d.o}.</i></span>${inc.length ? '<span class="pill p-inc-badge">INCIDENT</span>' : ''}
+            <span class="pills">${tags.map(t => `<span class="pill t-${t}">${t}</span>`).join('')}${energy ? '' : `<span class="pill ${fc}">${fl}</span>`}</span></div>
+            <p class="s">${d.size}</p></div>`;
+    }
+
+    function render() {
+        board.innerHTML = YARDS.map(y => {
+            const dogs = inYard(y.id), n = dogs.length;
+            if (y.id === 'u') return `<div class="col un"><div class="col-h"><div class="r1"><span class="nm">Unassigned</span><span class="cap">${n}</span></div></div>
+                <div class="drop" data-drop="u">${dogs.map(d => card(d, 'u')).join('') || '<div class="empty">All placed</div>'}</div></div>`;
+            const over = n > y.cap;
+            return `<div class="col"><div class="col-h" style="background:${y.color}"><div class="r1"><span class="nm">${y.name}</span><span class="cap${over ? ' over' : ''}">${n}/${y.cap}</span></div>
+                <div class="lv">${['high', 'neutral', 'low'].map(l => `<span class="${y.energy === l ? l : ''}">${l[0].toUpperCase() + l.slice(1)}</span>`).join('')}</div>
+                <div class="bar"><i class="${over ? 'over' : ''}" style="width:${Math.min(n / y.cap, 1) * 100}%"></i></div><div class="rule">${y.rule || ''}</div></div>
+                <div class="drop" data-drop="${y.id}">${dogs.map(d => card(d, y.id)).join('') || '<div class="empty">Drop dogs here</div>'}</div></div>`;
+        }).join('');
+        flash = null;
+        notes();
+    }
+
+    function notes() {
+        const out = [];
+        if (focus) {
+            const f = by[focus];
+            others(INC, focus).forEach(o => out.push(['inc', `Incident · ${lbl(by[o])}`]));
+            others(CONF, focus).forEach(o => out.push(['conf', `Conflict · ${lbl(by[o])}`]));
+            others(POS, focus).forEach(o => out.push(['pos', `Grouped before · ${lbl(by[o])}`]));
+            if (!out.length) out.push(['ok', `${lbl(f)}: no history`]);
+        } else {
+            for (const y of YARDS.slice(1)) {
+                const ids = inYard(y.id).map(d => d.id);
+                if (ids.length > y.cap) out.push(['conf', `${y.name} over capacity`]);
+                INC.forEach(([a, b]) => { if (ids.includes(a) && ids.includes(b)) out.push(['inc', `Incident · ${lbl(by[a])} and ${lbl(by[b])} in ${y.name}`]); });
+                CONF.forEach(([a, b]) => { if (ids.includes(a) && ids.includes(b)) out.push(['conf', `Conflict · ${lbl(by[a])} and ${lbl(by[b])} in ${y.name}`]); });
+                ids.forEach(i => { if (y.sizes && !y.sizes.includes(by[i].size)) out.push(['warn', `${lbl(by[i])} · ${by[i].size} not allowed in ${y.name}`]); });
+                POS.forEach(([a, b]) => { if (ids.includes(a) && ids.includes(b)) out.push(['pos', `Grouped before · ${lbl(by[a])} and ${lbl(by[b])}`]); });
+            }
+            if (!out.length) out.push(['ok', 'No conflicts']);
+        }
+        notesEl.innerHTML = out.map(([c, t]) => `<span class="note ${c}">${t}</span>`).join('');
+    }
+
+    document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+        view = b.dataset.view;
+        document.querySelectorAll('[data-view]').forEach(o => o.setAttribute('aria-pressed', o === b));
+        render();
+    }));
+    document.getElementById('reset').addEventListener('click', () => { where = { ...START }; focus = null; render(); });
+
+    // ---- drag: a lifted copy follows the pointer, the original stays behind at 40% ----
+    // mouse: drag after 5px. touch: press and hold briefly, so a normal swipe still scrolls the page.
+    let drag = null;
+    function begin(x, y) {
+        const r = drag.card.getBoundingClientRect();
+        const g = document.createElement('div');
+        g.className = 'ghost gs';
+        g.style.cssText = `width:${r.width}px;background:none;overflow:visible`;
+        g.appendChild(drag.card.cloneNode(true)); g.firstChild.classList.remove('flash');
+        document.body.appendChild(g);
+        drag.card.classList.add('lift');
+        Object.assign(drag, { ghost: g, dx: x - r.left, dy: y - r.top, active: true });
+        document.documentElement.style.cursor = 'grabbing';
+        place(x, y);
+    }
+    function place(x, y) {
+        drag.ghost.style.transform = `translate(${x - drag.dx}px, ${y - drag.dy}px) rotate(2deg)`;
+        const z = document.elementFromPoint(x, y)?.closest('[data-drop]');
+        if (drag.over !== z) { drag.over?.classList.remove('over'); drag.over = z; z?.classList.add('over'); }
+    }
+    function end(commit) {
+        if (!drag) return;
+        const d = drag; drag = null; clearTimeout(d.timer);
+        document.documentElement.style.cursor = '';
+        if (!d.active) {
+            if (commit && !d.moved) { focus = focus === d.id ? null : d.id; render(); }   // a tap shows that dog's history
+            return;
+        }
+        d.ghost.remove();
+        const to = commit && d.over && d.over.dataset.drop;
+        if (to && to !== where[d.id]) { where[d.id] = to; flash = d.id; }
+        render();
+    }
+    board.addEventListener('pointerdown', e => {
+        const c = e.target.closest('[data-dog]'); if (!c || e.button !== 0) return;
+        const touch = e.pointerType === 'touch';
+        drag = { id: c.dataset.dog, card: c, x0: e.clientX, y0: e.clientY, touch, active: false, moved: false };
+        if (touch) drag.timer = setTimeout(() => { if (drag && !drag.active && !drag.moved) { begin(drag.x0, drag.y0); navigator.vibrate?.(8); } }, 170);
+    });
+    addEventListener('pointermove', e => {
+        if (!drag) return;
+        if (!drag.active) {
+            const dist = Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0);
+            if (dist > (drag.touch ? 8 : 5)) { drag.moved = true; if (drag.touch) { clearTimeout(drag.timer); drag = null; return; } begin(e.clientX, e.clientY); } else return;
+        }
+        place(e.clientX, e.clientY);
+    });
+    addEventListener('pointerup', () => end(true));
+    addEventListener('pointercancel', () => { if (drag && drag.active && drag.touch) return; end(false); });
+    addEventListener('touchmove', e => { if (drag && drag.active) { e.preventDefault(); place(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
+    addEventListener('touchend', () => { if (drag && drag.active) end(true); });
+
+    render();
+
+    // ---- tell the portfolio page how tall this is, so its frame fits without scrolling ----
+    // (the body's own height: the page's scrollHeight never reports less than the frame it's in, so it could only grow)
+    const tell = () => parent.postMessage({ type: 'demo-height', height: document.body.getBoundingClientRect().height }, '*');
+    new ResizeObserver(tell).observe(document.body);
+})();
+</script>
+</body>
+</html>

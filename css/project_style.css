@@ -1,0 +1,36 @@
+.project_page#projects {
+    padding-top: 3rem;
+    padding-bottom: 5rem;
+    min-height: calc(100svh - 4rem);
+    background: linear-gradient(to top, var(--clr-neutral), rgba(255, 255, 255, 0) 15%);
+}
+
+.projects_intro {
+    margin-top: 1.5rem;
+    max-width: 55ch;
+    color: var(--clr-black75);
+}
+
+@media (min-width: 890px) {
+    .project_page#projects > div {
+        grid-template-rows: none;
+        grid-auto-rows: auto;
+    }
+
+    .project_page .card:nth-child(1):not(.card_featured) {
+        grid-column: auto;
+        aspect-ratio: 1.7777;
+    }
+
+    .project_page .card_featured {
+        aspect-ratio: 2.4;
+        background-position: top center;
+    }
+}
+
+.js .project_page#projects.is-drawn .card:nth-child(4) { transition-delay: 1s; }
+.js .project_page#projects.is-drawn .card:nth-child(5) { transition-delay: 1.15s; }
+
+.above_footer {
+    background-color: linear-gradient(to bottom, var(--clr-black0) 0%, var(--clr-black25) 100%);
+}

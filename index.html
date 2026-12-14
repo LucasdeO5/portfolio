@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A portfolio of Lucas de Oliveira's projects, including games, apps and websites.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comforter+Brush&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="author" content="Lucas de Oliveira">
+    <link rel="icon" href="images/icons/favicon.ico?v3">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="js/backdrop.js" defer></script>
+    <script src="js/carousel.js" defer></script>
+    <script src="js/socials.js" defer></script>
+    <script src="js/header.js" defer></script>
+    <title>Lucas de Oliveira</title>
+</head>
+<body data-stage="0">
+    <div class="backdrop" aria-hidden="true">
+        <div class="backdrop_base"></div>
+        <div class="backdrop_color water"></div>
+        <div class="backdrop_color foliage"></div>
+        <div class="backdrop_color stone"></div>
+    </div>
+    <header>
+        <a href="index.html">
+            <div>
+                <h4>&lt;&nbsp;&nbsp;</h4>
+                <h4>L</h4>
+                <h4>u</h4>
+                <h4>c</h4>
+                <h4>a</h4>
+                <h4>s&nbsp;</h4>
+                <h4>d</h4>
+                <h4>e&nbsp;</h4>
+                <h4>O</h4>
+                <h4>l</h4>
+                <h4>i</h4>
+                <h4>v</h4>
+                <h4>e</h4>
+                <h4>i</h4>
+                <h4>r</h4>
+                <h4>a</h4>
+                <h4>&nbsp;/&gt;</h4>
+            </div>
+        </a>
+        <ul>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </header>
+    <main>
+        <div class="socials">
+            <a href="https://www.linkedin.com/in/lucas-de-oliveira-371690203/" target="_blank"><img class="social" src="images/icons/linkedin-square-icon.png" alt="LinkedIn Icon"></a>
+            <a href="https://github.com/LucasdeO5" target="_blank"><img class="social" src="images/icons/github-icon.png" alt="GitHub Icon"></a>
+            <a href="mailto:form.lucas.deo@gmail.com"><img class="social" src="images/icons/mail-icon.png" alt="Email Icon"></a>
+        </div>
+        <section id="hero" data-stage="0">
+            <h6>Hey, I am</h6>
+            <div>
+                <h1>Lucas</h1>
+                <h1>&nbsp;Watanabe Franco</h1>
+                <h1>&nbsp;de Oliveira.</h1>
+            </div>
+            <h3>I build games and tools to make my life easier.</h3>
+        </section>
+        <section id="latest" data-stage="1" data-draw>
+            <div class="brush" aria-hidden="true"></div>
+            <div class="latest_head">
+                <h4>&lt; Latest /&gt;</h4>
+                <h2>HT Groups</h2>
+                <p class="latest_meta">Doggy Daycare Management System · Hybrid App</p>
+            </div>
+            <figure class="latest_img">
+                <div class="carousel" aria-roledescription="carousel" aria-label="HT Groups screenshots">
+                    <div class="carousel_track">
+                        <button class="carousel_slide" type="button" aria-label="Enlarge: group sheet">
+                            <img src="images/latest/HTGroups/HTGroups_groupsheet.png" alt="HT Groups Group Sheet Screenshot">
+                        </button>
+                        <button class="carousel_slide" type="button" aria-label="Enlarge: townhomes">
+                            <img src="images/latest/HTGroups/HTGroups_townhomes.png" alt="HT Groups Townhomes Screenshot" loading="lazy">
+                        </button>
+                        <button class="carousel_slide" type="button" aria-label="Enlarge: tasks">
+                            <img src="images/latest/HTGroups/HTGroups_tasks.png" alt="HT Groups Tasks Screenshot" loading="lazy">
+                        </button>
+                        <button class="carousel_slide" type="button" aria-label="Enlarge: profiles">
+                            <img src="images/latest/HTGroups/HTGroups_profiles.png" alt="HT Groups Dog Profiles Screenshot" loading="lazy">
+                        </button>
+                        <button class="carousel_slide" type="button" aria-label="Enlarge: settings">
+                            <img src="images/latest/HTGroups/HTGroups_settings.png" alt="HT Groups Settings Screenshot" loading="lazy">
+                        </button>
+                    </div>
+                    <div class="carousel_dots"></div>
+                </div>
+            </figure>
+            <div class="latest_body">
+                <p>In order to ease the burden of managing hundreds of dogs according to their needs and behaviors, I developed this app to take the knowledge from the employees' heads and put it into the world (Don Norman).</p>
+                <ul class="latest_roles">
+                    <li><b>Built for:</b> franchised doggy daycare I worked at</li>
+                    <li><b>The design:</b> every feature and experience, focused on usability</li>
+                    <li><b>The code:</b> written with Claude; I directed structure, then reviewed and refined it</li>
+                </ul>
+                <ul class="latest_tags">
+                    <li>React</li>
+                    <li>Vite</li>
+                    <li>Tailwind</li>
+                    <li>Express</li>
+                    <li>SQLite</li>
+                    <li>Claude</li>
+                </ul>
+            </div>
+        </section>
+        <section id="projects" data-stage="2" data-draw>
+            <h4>&lt; Other Projects  /&gt;</h4>
+            <div>
+                <div class="card">
+                    <div>
+                        <h5><a href="game.html?id=sandsim">SandSim <img class="img_link" src="images/icons/popup-link-icon.png" alt=""></a></h5>
+                        <h6>Sand Simulation + Spellcasting Game</h6>
+                        <p class="card_desc">Noita-inspired sand simulation game using simulated mana particles for spellcasting.</p>
+                        <ul>
+                            <li>GDScript</li>
+                            <li>C#</li>
+                            <li>Godot</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div>
+                        <h5><a href="game.html?id=dungeon-puzzle">Dungeon Puzzle <img class="img_link" src="images/icons/popup-link-icon.png" alt=""></a></h5>
+                        <h6>One of My First Games</h6>
+                        <p class="card_desc">A puzzle game where you navigate 2 wizards simultaneously through a dungeon to find the exit.</p>
+                        <ul>
+                            <li>C#</li>
+                            <li>Unity</li>
+                            <li>Pixel Art</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div>
+                        <h5><a href="game.html?id=u-and-i">U & I <img class="img_link" src="images/icons/popup-link-icon.png" alt=""></a></h5>
+                        <h6>Platformer Experiment</h6>
+                        <p class="card_desc">An incomplete game that experimented with ragdoll movement and physics-based platforming.</p>
+                        <ul>
+                            <li>C#</li>
+                            <li>Unity</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <a class="view_projects" href="projects.html">View More</a>
+        </section>
+        <section id="education" data-stage="3" data-draw>
+            <h4>&lt; Education /&gt;</h4>
+            <div class="edu">
+                <div class="edu_degree">
+                    <h5>B.S. in Computer Science</h5>
+                    <p class="edu_meta">UNC Charlotte · Class of 2025</p>
+                </div>
+                <div class="edu_courses">
+                    <h6>Standout Courses</h6>
+                    <ul>
+                        <li>ITIS 3130: Introduction to Human-Centered Computing</li>
+                        <li>ITSC 4155: Software Development Projects</li>
+                        <li>ITCS 4230: Introduction to Game Design and Development</li>
+                    </ul>
+                </div>
+                <div class="edu_cta">
+                    <p><b>Looking for:</b> entry-level opportunities in game or software development. <span>Get in touch!</span></p>
+                    <div class="edu_socials"></div>
+                </div>
+            </div>
+        </section>
+        <section id="contact" data-stage="3" data-draw>
+            <h4>&lt; Contact Me /&gt;</h4>
+            <form action="https://formspree.io/f/xeakaobz" name="contact_form" method="POST">
+                <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+                <input type="text" required placeholder="Name" name="name" autocomplete="on" aria-label="Name">
+                <input type="email" required placeholder="Email" name="email" autocomplete="on" aria-label="Email">
+                <textarea cols="20" rows="10" required placeholder="Message" name="message" aria-label="Message"></textarea>
+                <input type="submit" value="Submit">
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&lt; Lucas de Oliveira /&gt;</p>
+        <small>2026 · A Lucas de Oliveira design</small>
+    </footer>
+    <dialog class="lightbox" aria-label="Enlarged screenshot">
+        <img src="" alt="">
+        <button class="lightbox_arrow lightbox_prev" type="button" aria-label="Previous screenshot">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="lightbox_arrow lightbox_next" type="button" aria-label="Next screenshot">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+    </dialog>
+</body>
+</html>

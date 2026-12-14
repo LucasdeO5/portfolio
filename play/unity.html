@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unity game</title>
+    <!-- Plays a Unity WebGL build with nothing but the game on the page:
+         no Unity logo, footer or Unity fullscreen button. The portfolio's game frame handles fullscreen.
+         Older builds (Build folder has UnityLoader.js and a .json file):
+             play/unity.html?json=<full URL of the build's .json file>
+         Newer builds (Build folder has a <name>.loader.js file):
+             play/unity.html?loader=<full URL of the .loader.js file>
+             add &ext=.br or &ext=.gz if the build's files end in that instead of .unityweb -->
+    <style>
+        html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+        #game { width: 100%; height: 100%; }
+        #game canvas { display: block; width: 100% !important; height: 100% !important; }
+        #bar { position: absolute; left: 20%; right: 20%; top: 50%; height: 4px; background: #ffffff22; border-radius: 2px; }
+        #bar i { display: block; height: 100%; width: 0; background: #5fb0c1; border-radius: 2px; transition: width .2s; }
+    </style>
+</head>
+<body>
+    <div id="game"></div>
+    <div id="bar"><i></i></div>
+    <script>
+        // remember every audio context the game creates, so its sound can be paused from here
+        const contexts = [];
+        for (const name of ["AudioContext", "webkitAudioContext"]) {
+            const Original = window[name];
+            if (!Original) continue;
+            window[name] = class extends Original {
+                constructor(...args) { super(...args); contexts.push(this); }
+            };
+        }
+
+        const params = new URLSearchParams(location.search);
+        const json = params.get("json");                                  // older builds
+        const loaderUrl = params.get("loader");                           // newer builds
+        const progress = (p) => {
+            document.querySelector("#bar i").style.width = p * 100 + "%";
+            if (p === 1) setTimeout(() => document.getElementById("bar")?.remove(), 300);
+        };
+        const loader = document.createElement("script");
+        if (json) {
+            const build = json.slice(0, json.lastIndexOf("/") + 1);       // .../Build/
+            loader.src = build + "UnityLoader.js";
+            loader.onload = () => {
+                window.gameInstance = UnityLoader.instantiate("game", json, { onProgress: (instance, p) => progress(p) });
+            };
+        } else {
+            const base = loaderUrl.replace(/\.loader\.js$/, "");          // .../Build/UI
+            const ext = params.get("ext") || ".unityweb";
+            const canvas = document.createElement("canvas");
+            canvas.id = "unity-canvas";                                   // Unity looks the canvas up by id
+            document.getElementById("game").append(canvas);
+            loader.src = loaderUrl;
+            loader.onload = () => {
+                createUnityInstance(canvas, {
+                    dataUrl: base + ".data" + ext,
+                    frameworkUrl: base + ".framework.js" + ext,
+                    codeUrl: base + ".wasm" + ext,
+                    streamingAssetsUrl: base.slice(0, base.lastIndexOf("/Build/") + 1) + "StreamingAssets",
+                }, progress).then((instance) => { window.gameInstance = instance; progress(1); });
+            };
+        }
+        document.head.append(loader);
+
+        // portfolio pause support: switch the sound off while the portfolio page has the game paused
+        // or the game has lost focus, and back on after
+        const sound = (on) => contexts.forEach((ctx) => (on ? ctx.resume() : ctx.suspend()));
+        addEventListener("message", (e) => {
+            if (e.data?.type === "game-pause") sound(false);
+            if (e.data?.type === "game-resume") sound(true);
+        });
+        addEventListener("blur", () => sound(false));
+        addEventListener("focus", () => sound(true));
+    </script>
+</body>
+</html>

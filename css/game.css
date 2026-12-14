@@ -1,0 +1,301 @@
+main {
+    background: linear-gradient(to top, var(--clr-neutral), transparent 15%);
+}
+
+/* ---------- hero ---------- */
+.cs-hero {
+    position: relative;
+    isolation: isolate;
+    padding: 3rem 0 2.5rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.cs-back { font-size: .9rem; color: var(--clr-primary); width: fit-content; }
+.cs-back:hover { color: var(--clr-tertiary); }
+
+/* title, with the GitHub icon sitting at the end of its last line */
+.cs-title {
+    font-size: clamp(2.4rem, 1.6rem + 3vw, 3.815rem);
+    color: var(--clr-black);
+    line-height: 1.05;
+    text-wrap: balance;
+}
+.cs-title-end { white-space: nowrap; }
+.cs-title a { display: inline-block; vertical-align: middle; margin-left: .9rem; }
+.cs-title .social { display: block; height: .6em; filter: none; transition: filter .15s, translate .15s; }
+.cs-title a:hover .social { filter: var(--fltr-primary); translate: 0 -.1rem; }
+
+.cs-meta { font-weight: 600; color: var(--clr-tertiary-bright); }
+.cs-lede { max-width: 58ch; font-size: 1.1rem; }
+
+.cs-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center;}
+.cs-tags li {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--clr-primary);
+}
+
+/* hero image on the right (desktop) */
+@media (min-width: 890px) {
+    .cs-hero:has(.cs-hero-art) { grid-template-columns: 1fr 1.05fr; column-gap: 3rem; align-items: center; }
+    .cs-hero:has(.cs-hero-art) > :not(.cs-hero-art) { grid-column: 1; }
+    .cs-hero-art { grid-column: 2; grid-row: 1 / span 8; }
+}
+.cs-hero-art img { width: 100%; display: block; border-radius: .5rem; box-shadow: 0 24px 48px -26px #212227aa; rotate: 1.2deg; }
+
+/* ---------- brush-stroke section labels (same stroke + wipe as the home page) ---------- */
+.cs-label {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    color: var(--clr-black);
+    padding: .1rem 0;
+    margin: 0 0 1.75rem 1.5rem;
+}
+.cs-label::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -.95rem -1.75rem -.95rem -1.55rem;
+    background: var(--stroke, var(--clr-primary-bright));
+    -webkit-mask:
+        url(../images/backdrop/stroke.webp) center / 100% 100% no-repeat,
+        url(../images/backdrop/wipe-edge.webp) 100% 0 / 220% 100% no-repeat;
+    mask:
+        url(../images/backdrop/stroke.webp) center / 100% 100% no-repeat,
+        url(../images/backdrop/wipe-edge.webp) 100% 0 / 220% 100% no-repeat;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    transition: -webkit-mask-position .6s cubic-bezier(.3, .2, .3, 1), mask-position .6s cubic-bezier(.3, .2, .3, 1);
+}
+.cs-label.rust { --stroke: var(--clr-tertiary-bright); }
+.is-drawn > .cs-label::before { -webkit-mask-position: center, 0 0; mask-position: center, 0 0; }
+
+/* draw-in order: stroke, then label text, then the content */
+.js [data-draw] > .cs-label { color: transparent; transition: color .5s ease; }
+.js [data-draw].is-drawn > .cs-label { color: var(--clr-black); transition-delay: .35s; }
+.js [data-draw] > :not(.cs-label):not(.brush) { opacity: 0; transform: translateY(.5rem); transition: opacity .6s ease, transform .6s ease; }
+.js [data-draw].is-drawn > :not(.cs-label):not(.brush) { opacity: 1; transform: none; transition-delay: .45s; }
+
+/* text sections, with a soft glow so they read over the busy sketch */
+.cs-sec { position: relative; isolation: isolate; padding: 3rem 0; }
+.cs-sec::before, .cs-hero::before {
+    content: "";
+    position: absolute;
+    inset: -3rem -12%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(closest-side, var(--clr-neutral75) 55%, transparent);
+}
+
+.cs-roles { list-style: none; display: grid; gap: .6rem; max-width: 62ch; }
+.cs-roles b { color: var(--clr-black); }
+
+.cs-feats { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem 2rem; }
+.cs-feats li { border-left: 2px solid var(--clr-primary-bright); padding-left: .9rem; }
+.cs-feats b { display: block; color: var(--clr-black); margin-bottom: .25rem; }
+
+.cs-gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.cs-gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .5rem; display: block; }
+.cs-gallery figcaption { font-size: .85rem; margin-top: .4rem; }
+
+/* ---------- dark brush stage that holds the game ---------- */
+.cs-stage {
+    position: relative;
+    isolation: isolate;
+    color: var(--clr-neutral);
+    padding: 3.5rem 6% 4rem;
+    margin: 1rem auto 2rem;
+}
+.cs-stage > .brush {
+    position: absolute;
+    inset: -3.5rem -4%;
+    z-index: -1;
+    container-type: size;
+    overflow: clip;
+    -webkit-mask: url(../images/backdrop/wipe-edge.webp) 100% 0 / 220% 100% no-repeat;
+    mask: url(../images/backdrop/wipe-edge.webp) 100% 0 / 220% 100% no-repeat;
+    transition: -webkit-mask-position 1.2s cubic-bezier(.3, .2, .3, 1), mask-position 1.2s cubic-bezier(.3, .2, .3, 1);
+}
+.cs-stage > .brush::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--clr-black);
+    -webkit-mask: url(../images/backdrop/stroke.webp) center / 100% 100% no-repeat;
+    mask: url(../images/backdrop/stroke.webp) center / 100% 100% no-repeat;
+}
+.cs-stage.is-drawn > .brush { -webkit-mask-position: 0 0; mask-position: 0 0; }
+
+/* ---------- the playable frame ---------- */
+.cs-play {
+    position: relative;
+    border-radius: .5rem;
+    overflow: hidden;
+    background: #000 center / cover no-repeat;
+}
+.cs-play::after {                          /* darkens the poster so the Play button reads */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side, #21222755, #212227cc);
+    pointer-events: none;
+}
+.cs-play iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+.cs-play.is-playing:not(.is-paused)::after, .cs-play.is-playing .cs-start { display: none; }
+
+/* paused: the game is hidden (which stops it) and a Resume button sits over the poster */
+.cs-play.is-paused iframe { display: none; }
+.cs-paused { display: none; }
+.cs-play.is-paused .cs-paused {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: .75rem;
+}
+.cs-paused p {
+    font: 400 var(--h4-600) var(--fnt-decorative);
+    color: var(--clr-neutral);
+}
+
+.cs-btn {
+    border: 2px solid var(--clr-primary-bright);
+    background: var(--clr-black75);
+    color: var(--clr-primary-bright);
+    padding: .55rem 1rem;
+    border-radius: .5rem;
+    font: 600 1.05rem var(--fnt-legible);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    transition: background-color .15s, border-color .15s;
+}
+.cs-btn:hover { background: var(--clr-primary-bright); border-color: var(--clr-primary-bright); color: var(--clr-neutral); }
+.cs-btn:active { background: var(--clr-primary);}
+.cs-btn svg { width: 1.1em; height: 1.1em; }
+
+.cs-start {                                /* centred over the poster */
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+    z-index: 1;
+}
+
+.cs-fullscreen {                           /* always in the corner, also the way out of fullscreen */
+    position: absolute;
+    right: .75rem;
+    bottom: .75rem;
+    z-index: 2;
+    font-size: .85rem;
+    padding: .4rem .7rem;
+    background: #212227cc;
+    border-color: #f4faff40;
+}
+.cs-fullscreen:hover { background: var(--clr-primary); border-color: var(--clr-primary); }
+
+/* real fullscreen, and the fill-the-window fallback (iPhone has no element fullscreen) */
+.cs-play:fullscreen { aspect-ratio: auto !important; width: 100vw; height: 100vh; border-radius: 0; background-size: contain; }
+.cs-play.is-max {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    aspect-ratio: auto !important;
+    border-radius: 0;
+    background-size: contain;
+}
+body.no-scroll { overflow: hidden; }
+.cs-stage:has(.cs-play.is-max) { z-index: 300; }   /* lift the whole stage above the header and later sections */
+
+.cs-controls { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem 2rem; margin-top: 1.75rem; font-size: .9rem; color: var(--clr-neutral75); }
+.cs-controls kbd {
+    font: 600 .8rem var(--fnt-legible);
+    color: var(--clr-neutral);
+    border: 1px solid #f4faff55;
+    border-bottom-width: 3px;
+    border-radius: .3rem;
+    padding: .1rem .4rem;
+}
+
+/* video and live-demo stages: no poster shade; the demo is as tall as its content */
+.cs-play.is-video::after { display: none; }
+.cs-play video { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (min-width: 890px) {
+    .cs-play.is-demo { background: none; }
+    .cs-play.is-demo::after { display: none; }
+}
+.cs-play.is-demo iframe { position: static; display: block; width: 100%; transform: none; }
+
+/* phones: no game or demo, just a note over the poster to come back on a bigger screen (videos still play) */
+.cs-desktop-only { display: none; }
+@media (max-width: 889px) {
+    .cs-play.needs-desktop > :not(.cs-desktop-only), .cs-stage:has(.needs-desktop) .cs-controls { display: none; }
+    .cs-play.needs-desktop::after { background: #212227cc; }          /* darker, so the note reads */
+    .cs-play.is-demo { aspect-ratio: 16 / 9; }                        /* a demo has no size of its own here */
+    .cs-desktop-only {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: .5rem;
+        padding: 1rem;
+        text-align: center;
+        font-size: .85rem;
+        color: var(--clr-neutral75);
+    }
+    .cs-desktop-only svg { width: 1.8rem; color: var(--clr-primary-bright); }
+    .cs-desktop-only strong { display: block; font-size: 1rem; color: var(--clr-neutral); margin-bottom: .15rem; }
+}
+
+/* ---------- previous / next ---------- */
+.cs-next { display: grid; gap: 1rem; padding: 2rem 0 4rem; width: 80%; margin: 0 auto;}
+@media (min-width: 890px) { .cs-next { grid-template-columns: 1fr 1fr; width: 60%; } }
+.cs-next a {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: .25rem;
+    align-content: end;
+    min-height: 7rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: .5rem;
+    overflow: hidden;
+    background: center / cover no-repeat var(--clr-black);
+}
+.cs-next a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #212227f2, #21222799); transition: opacity .3s; }
+.cs-next a:hover::before { opacity: .85; }
+.cs-next small { color: var(--clr-primary-bright); }
+.cs-next h5 { color: var(--clr-neutral); }
+.cs-next a:last-child { text-align: right; }
+
+/* ---------- phones: the stroke turns vertical, like the home page ---------- */
+@media (max-width: 889px) {
+    .cs-stage { padding: 3.5rem 8% 4rem; }
+        .cs-stage > .brush { inset: 0 -3%; -webkit-mask: none; mask: none; }   /* the wipe moves onto the rotated stroke below */
+    .cs-stage > .brush::before {
+        inset: auto; top: 50%; left: 50%; width: 100cqh; height: 112cqw; translate: -50% -50%; rotate: 90deg;
+        /* stroke shape + wipe together, so the wipe turns with the stroke and runs top to bottom */
+        -webkit-mask:
+            url(../images/backdrop/stroke.webp) center / 100% 100% no-repeat,
+            url(../images/backdrop/wipe-edge.webp) 100% 0 / 220% 100% no-repeat;
+        mask:
+            url(../images/backdrop/stroke.webp) center / 100% 100% no-repeat,
+            url(../images/backdrop/wipe-edge.webp) 100% 0 / 220% 100% no-repeat;
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+        transition: -webkit-mask-position 1.2s cubic-bezier(.3, .2, .3, 1), mask-position 1.2s cubic-bezier(.3, .2, .3, 1);
+    }
+    .cs-stage.is-drawn > .brush::before { -webkit-mask-position: center, 0 0; mask-position: center, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-label::before, .cs-stage > .brush, .js [data-draw] > * { transition: none; }
+}
