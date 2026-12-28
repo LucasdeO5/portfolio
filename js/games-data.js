@@ -69,6 +69,35 @@ const GAMES = [
         screenshots: [],
     },
     {
+        id: "vplans",
+        title: "VPlans",
+        meta: "Valorant Coaching Tool · Web App",
+        description: "A coaching resource for the Valorant teams I coach: team comps, plays and strategy boards, a comp finder built around each team's agent pools, and availability and scrim scheduling. Pro match data backs up the analysis and points to the VODs.",
+        tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Vercel", "Claude"],
+        github: "",                                              // private repo
+        live: "https://vplans.app",                              // shows a "Visit the live site" link
+        cover: "images/vplans/map.webp",
+        // no play: the live site can't be embedded (it blocks iframes), so the stage is hidden
+        roles: [
+            { label: "Built for", text: "The Valorant teams I coach" },
+            { label: "The design", text: "Every feature and screen, plus the role system and all of the comp analysis" },
+            { label: "The code", text: "Written with Claude; I directed structure, then reviewed and refined it" },
+        ],
+        highlights: [
+            { title: "Comps the way a coach thinks", text: "A comp starts from an archetype like double duelist, then sub-roles (dive or duel duelists, flash or recon initiators) and playstyle tags. All of it is data I set, not hard-coded." },
+            { title: "A comp finder for each roster", text: "Each player's agent pool (comfortable, learning, won't play) is matched against every written and pro comp on a map, best fit first, including comps the team is one agent away from." },
+            { title: "A strategy board built for Valorant", text: "Step-by-step plays with abilities at their real in-game sizes and textures, walls thrown from the agent, and a Sketch page anyone can use without signing in." },
+            { title: "Pro data as evidence", text: "Comps from Riot's official esports data, with pick rates, win rates and attack/defense splits per map, and VOD links to every pro game with that exact comp." },
+        ],
+        screenshots: [
+            { src: "images/vplans/pro.webp", caption: "Pro comps" },
+            { src: "images/vplans/map.webp", caption: "Map stats" },
+            { src: "images/vplans/sketch.webp", caption: "Sketch board" },
+            { src: "images/vplans/archetypes.webp", caption: "Archetypes" },
+            { src: "images/vplans/agents.webp", caption: "Agent sub-roles" },
+        ],
+    },
+    {
         id: "dungeon-puzzle",
         title: "Dungeon Puzzle",
         meta: "One of My First Games · Team Project",

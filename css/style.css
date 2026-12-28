@@ -316,6 +316,10 @@ section h4 {
     line-height: 1.05;
 }
 
+#latest h2 a { color: inherit; text-decoration: none; }
+#latest h2 .img_link { height: .45em; transition: transform .1s ease; }
+#latest h2 a:hover .img_link { transform: translate(.5rem, -.5rem); }
+
 .latest_head, .latest_body {
     display: flex;
     flex-direction: column;
@@ -725,6 +729,10 @@ section h4 {
     z-index: -1;
     pointer-events: none;
     background: radial-gradient(closest-side, var(--clr-neutral) 0%, transparent 100%);
+}
+
+@media (max-width: 889px) {
+    .view_projects::before { inset: -2rem -1.5rem; }
 }
 
 .view_projects, input[type="submit"] {

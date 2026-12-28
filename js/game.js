@@ -24,6 +24,8 @@
     (game.tags || []).forEach((t) => tags.append(el("li", { textContent: t })));
     const github = $("[data-github]");
     if (game.github) { github.href = game.github; titleEnd.append(github); } else hide(github);
+    const live = $("[data-live]");
+    if (game.live) live.href = game.live; else hide(live);
     if (game.cover) {
         $("[data-cover]").src = game.cover;
         $("[data-cover]").alt = game.title;
