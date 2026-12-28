@@ -44,7 +44,7 @@ main {
     gap: .5rem;
     margin-top: .5rem;
     padding: .55rem 1rem;
-    border: 2px solid var(--clr-primary);
+    border: 2px solid var(--clr-primary-bright);
     border-radius: .5rem;
     color: var(--clr-primary);
     font-weight: 600;
@@ -52,8 +52,11 @@ main {
     transition: border-color .2s ease, color .2s ease;
 }
 .cs-live .img_link { height: .8em; transition: transform .15s ease; }
-.cs-live:hover { border-color: var(--clr-tertiary); color: var(--clr-tertiary); }
-.cs-live:hover .img_link { transform: translate(.15rem, -.15rem); }
+.cs-live:hover { color: var(--clr-neutral); background-color: var(--clr-primary-bright); border-color: var(--clr-primary-bright); }
+.cs-live:hover .img_link {
+    transform: translate(.15rem, -.15rem);
+    filter: var(--fltr-neutral);
+}
 
 /* hero image on the right (desktop) */
 @media (min-width: 890px) {

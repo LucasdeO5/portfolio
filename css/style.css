@@ -24,6 +24,7 @@
     --h6-600: 1.25rem;
     --small-600: .8rem;
 
+    --fltr-neutral: brightness(0) saturate(100%) invert(88%) sepia(17%) saturate(33%) hue-rotate(165deg) brightness(104%) contrast(110%);
     --fltr-black: invert(4%) sepia(4%) saturate(4415%) hue-rotate(192deg) brightness(98%) contrast(80%);
     --fltr-primary: invert(43%) sepia(93%) saturate(260%) hue-rotate(143deg) brightness(89%) contrast(95%);
 
@@ -592,7 +593,7 @@ section h4 {
     background-image: url(../images/thumbnails/Dungeon-Puzzle.webp);
 }
 .card:nth-of-type(3) {
-    background-image: url(../images/thumbnails/U-and-I.webp);
+    background-image: url(../images/thumbnails/VPlayer.webp);
 }
 
 .card>div {
