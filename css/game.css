@@ -321,3 +321,9 @@ body.no-scroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .cs-label::before, .cs-stage > .brush, .js [data-draw] > * { transition: none; }
 }
+
+@media (prefers-color-scheme: dark) {
+    .cs-live:hover .img_link {
+        filter: var(--fltr-black);
+}
+}
